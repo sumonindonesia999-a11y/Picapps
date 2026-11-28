@@ -1,0 +1,6 @@
+{
+  "name": "PrismChat",
+  "description": "Multi-model AI chat and image generation app with real-time streaming across Gemini, OpenAI, Llama, and Claude.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

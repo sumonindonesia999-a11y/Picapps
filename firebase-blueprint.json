@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A multi-model AI chat thread owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the conversation owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Conversation title displayed in the sidebar."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Currently selected AI model identifier for this thread."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Short preview snippet of the latest message."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the conversation was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the conversation was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "modelId",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual user or assistant message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the message owner."
+        },
+        "conversationId": {
+          "type": "string",
+          "description": "Parent conversation document ID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"],
+          "description": "Author role of the message."
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown text body of the message."
+        },
+        "modelId": {
+          "type": "string",
+          "description": "Model ID that generated or received this message."
+        },
+        "modelName": {
+          "type": "string",
+          "description": "Human-readable model name."
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["text", "image", "video"],
+          "description": "Whether the message represents text chat, an image generation result, or a video generation result."
+        },
+        "hasAttachment": {
+          "type": "boolean",
+          "description": "True if the user attached an image or media was generated."
+        },
+        "imagePrompt": {
+          "type": "string",
+          "description": "Optional prompt displayed under a generated image."
+        },
+        "localImagePath": {
+          "type": "string",
+          "description": "Optional on-device file path for an attached or generated image."
+        },
+        "videoPrompt": {
+          "type": "string",
+          "description": "Optional prompt displayed under a generated video."
+        },
+        "localVideoPath": {
+          "type": "string",
+          "description": "Optional on-device file path for a generated MP4 video."
+        },
+        "videoAspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16"],
+          "description": "Optional aspect ratio of a generated video (16:9 or 9:16)."
+        },
+        "errorMessage": {
+          "type": "string",
+          "description": "Optional error message if generation failed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was created (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "conversationId",
+        "role",
+        "content",
+        "modelId",
+        "modelName",
+        "messageType",
+        "hasAttachment",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/Conversation"
+      },
+      "description": "Conversations belonging to a specific user."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Ordered chat messages inside a user's conversation."
+    }
+  }
+}
